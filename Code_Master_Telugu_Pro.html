@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Master Telugu | Learn. Code. Create.</title>
+<meta name="claude:search" content="A dark coding education platform with a live HTML, CSS and JavaScript playground, Python runner, Telugu lessons, practice challenges, starter projects and a progress dashboard.">
+<meta name="description" content="Code Master Telugu — learn coding in Telugu, practice programming, and build beginner projects."><meta name="theme-color" content="#080812">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Noto+Sans+Telugu&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#000;--p:#0d0d17;--l:#26263d;--t:#f1f1fa;--m:#a5a5c0;--g:linear-gradient(100deg,#2563eb,#9333ea)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:radial-gradient(ellipse at 50% -15%,#1b1640 0%,#080812 42%,#000 78%);color:var(--t);font:15px/1.7 'Noto Sans Telugu',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#000;z-index:10}
+h1,h2,h3,header b{font-family:Sora,sans-serif;line-height:1.3}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:30px 0 10px}h2{margin:22px 0 10px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:rgba(5,5,12,.88);backdrop-filter:blur(18px);border-bottom:1px solid #34304f;z-index:9;padding:12px 14px} header b{letter-spacing:.7px;background:linear-gradient(90deg,#fff,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
+nav a{color:var(--m);text-decoration:none;padding:4px 10px;border-radius:8px;white-space:nowrap}
+nav a.on{background:var(--g);color:#fff}
+main{max-width:1120px;margin:auto;padding:18px 16px 72px;animation:in .3s}
+@keyframes in{from{opacity:0}}
+button,.btn,select{display:inline-block;background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:9px;padding:8px 14px;font:inherit;cursor:pointer;text-decoration:none;transition:.2s}
+button:hover,.btn:hover{border-color:#a855f7;transform:translateY(-1px)} button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+.pri{background:var(--g);border:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.card{background:linear-gradient(145deg,rgba(20,19,39,.96),rgba(9,9,18,.96));border:1px solid #302b4d;border-radius:18px;padding:18px;min-width:0;box-shadow:0 12px 32px #0005;transition:transform .2s,border-color .2s} .card:hover{transform:translateY(-3px);border-color:#7660c7}
+p{color:var(--m)}
+pre,textarea,.log{font:13px/1.6 'JetBrains Mono',monospace;background:#06060c;border:1px solid var(--l);border-radius:8px;padding:10px;overflow:auto;white-space:pre-wrap;color:#c7d2fe;margin:8px 0}
+textarea{width:100%;height:260px;white-space:pre}
+iframe{width:100%;height:340px;background:#fff;border:1px solid #393253;border-radius:12px}
+.log{color:#86efac;min-height:44px;max-height:220px}
+.err{color:#fca5a5}
+progress{width:100%;accent-color:#9333ea}
+.CodeMirror{position:relative;overflow:hidden;height:320px;background:#06060c;border:1px solid var(--l);border-radius:8px;font:13px/1.6 'JetBrains Mono',monospace;color:#e2e8f0;direction:ltr}
+.CodeMirror-scroll{overflow:scroll!important;margin:0 -50px -50px 0;padding-bottom:50px;height:100%;position:relative;outline:0}
+.CodeMirror-sizer{position:relative;border-right:50px solid transparent;box-sizing:content-box}
+.CodeMirror-vscrollbar,.CodeMirror-hscrollbar,.CodeMirror-scrollbar-filler,.CodeMirror-gutter-filler{position:absolute;z-index:6;display:none}
+.CodeMirror-vscrollbar{right:0;top:0;overflow:hidden scroll}.CodeMirror-hscrollbar{bottom:0;left:0;overflow:scroll hidden}
+.CodeMirror-gutters{position:absolute;left:0;top:0;min-height:100%;z-index:3;background:#0d0d17;box-sizing:content-box}
+.CodeMirror-gutter{display:inline-block;height:100%;margin-bottom:-50px;vertical-align:top;box-sizing:content-box}
+.CodeMirror-gutter-wrapper{position:absolute;z-index:4}
+.CodeMirror-gutter-elt{position:absolute;z-index:4}
+.CodeMirror-linenumber{padding:0 3px 0 5px;min-width:20px;text-align:right;color:#666a8a;white-space:nowrap;box-sizing:content-box}
+.CodeMirror-lines{padding:4px 0;cursor:text;min-height:1px}
+.CodeMirror pre.CodeMirror-line,.CodeMirror pre.CodeMirror-line-like{margin:0;padding:0 4px;border:0;border-radius:0;background:0;white-space:pre;overflow:visible;position:relative;z-index:2;font:inherit;color:inherit}
+.CodeMirror-code{outline:0}.CodeMirror-measure{position:absolute;width:100%;height:0;overflow:hidden;visibility:hidden}
+.CodeMirror-cursor{position:absolute;border-left:1px solid #fff;width:0;pointer-events:none}
+.CodeMirror-cursors{position:relative;z-index:3;visibility:hidden}.CodeMirror-focused .CodeMirror-cursors{visibility:visible}
+.CodeMirror-selected{background:#312e81}
+.cm-tag,.cm-keyword{color:#c084fc}.cm-attribute,.cm-property,.cm-def{color:#60a5fa}.cm-string{color:#86efac}.cm-number,.cm-atom{color:#fbbf24}.cm-comment{color:#6b7280}
+#app>div:first-child h1{letter-spacing:-1.5px}
+.hero{position:relative;overflow:hidden;padding:clamp(24px,6vw,54px);border:1px solid #3b3262;border-radius:24px;background:radial-gradient(circle at 85% 15%,#5933a955,transparent 34%),linear-gradient(135deg,#17132b,#0b0b16 72%);box-shadow:0 24px 70px #0008}
+.hero:after{content:"</>";position:absolute;right:4%;bottom:-34px;font:800 clamp(90px,20vw,190px)/1 Sora,sans-serif;color:#a78bfa10;pointer-events:none}
+.hero>*{position:relative;z-index:1}.eyebrow{color:#c4b5fd;font:700 12px Sora,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.hero p{max-width:650px;font-size:16px}.hero h1{max-width:760px}
+.pill{display:inline-block;border:1px solid #514477;border-radius:999px;padding:5px 11px;color:#d8ccff;background:#211a38;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stats>div{padding:14px;border:1px solid #302b4d;border-radius:14px;background:#100f1c}
+.stats b{display:block;font:700 20px Sora;color:#c4b5fd}.stats span{color:var(--m);font-size:12px}
+.section-intro{margin:28px 0 12px}.section-intro h2{margin:0}.section-intro p{margin-top:4px}
+@media(max-width:560px){header{padding:10px}nav{gap:3px}nav a{padding:6px 9px;font-size:13px}main{padding:14px 12px 56px}.stats{gap:7px}.stats>div{padding:10px}.stats b{font-size:17px}.hero{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>&lt;/&gt; CODE MASTER TELUGU</b><nav id="nav"></nav></header>
+<main id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={done:{},fav:{},solved:{},runs:0};
+try{Object.assign(S,JSON.parse(localStorage.cmt||'{}'))}catch(e){}
+const save=()=>{try{localStorage.cmt=JSON.stringify(S)}catch(e){}};
+let code={h:'<h1>నమస్తే!</h1>\n<button id="b">Click</button>',c:'body{font-family:sans-serif;padding:20px}\nh1{color:#7c3aed}',j:'document.getElementById("b").onclick=()=>console.log("Hello Code Master");'};
+const START={...code};
+
+// Lessons: [title, Telugu explanation, example]
+const L={
+html:[
+["HTML Introduction","HTML web page యొక్క structure ని తయారు చేస్తుంది. దీనిలో tags వాడతాం.","<h1>Hello HTML</h1>"],
+["Document Structure","head లో page సమాచారం, body లో కనిపించే content ఉంటుంది.","<!DOCTYPE html>\n<html>\n<head><title>My Page</title></head>\n<body>Hello</body>\n</html>"],
+["Headings","h1 పెద్ద heading, h6 చిన్న heading.","<h1>One</h1>\n<h3>Three</h3>"],
+["Paragraphs","p tag తో paragraph రాస్తాం.","<p>మొదటి paragraph.</p>\n<p>రెండవది.</p>"],
+["Links","a tag లో href కి వెళ్ళవలసిన address ఇస్తాం.",'<a href="#top">Go to top</a>'],
+["Images","img tag కి src (image address), alt (వివరణ) ఇవ్వాలి.",'<img alt="Circle" src="data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><circle cx=\'40\' cy=\'40\' r=\'40\' fill=\'purple\'/></svg>">'],
+["Lists","ul అంటే bullets, ol అంటే numbers, li ప్రతి item.","<ol><li>HTML</li><li>CSS</li></ol>"],
+["Tables","tr ఒక row, th heading, td data.",'<table border="1"><tr><th>Name</th></tr><tr><td>Ravi</td></tr></table>'],
+["Forms","User నుంచి input తీసుకోవడానికి form వాడతాం.",'<form onsubmit="return false">\n<label>Name <input></label>\n<button>Send</button>\n</form>'],
+["Semantic HTML","header, main, footer లాంటి tags content అర్థాన్ని చెబుతాయి.","<header>Logo</header>\n<main><article>Post</article></main>\n<footer>End</footer>"],
+["HTML Project","నేర్చుకున్న tags తో మీ profile page తయారు చేయండి.","<h1>నా పేరు</h1>\n<p>About me</p>\n<ul><li>Coding</li></ul>"]],
+css:[
+["CSS Introduction","CSS page కి style ఇస్తుంది.","<style>h1{color:blue}</style><h1>Hi</h1>"],
+["Selectors","element, .class, #id ద్వారా ఎంచుకుంటాం.",'<style>p{color:gray}.a{color:red}#b{color:green}</style><p class="a">Class</p><p id="b">ID</p>'],
+["Colors","Color పేరు, hex లేదా rgb ఇవ్వవచ్చు.",'<p style="color:#7c3aed">Hex</p><p style="color:rgb(0,100,255)">RGB</p>'],
+["Backgrounds","background తో వెనుక రంగు లేదా gradient పెడతాం.",'<div style="background:linear-gradient(90deg,blue,purple);color:white;padding:30px">Gradient</div>'],
+["Borders","border: వెడల్పు, style, color.",'<div style="border:3px dashed purple;border-radius:12px;padding:20px">Box</div>'],
+["Box Model","content, padding, border, margin అనే నాలుగు పొరలు.",'<div style="margin:20px;border:5px solid blue;padding:20px;background:#eee">Content</div>'],
+["Flexbox","Items ని ఒక row లేదా column లో సర్దుతుంది.",'<div style="display:flex;justify-content:space-between"><b>A</b><b>B</b><b>C</b></div>'],
+["Grid","Rows మరియు columns తో layout.",'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><b>1</b><b>2</b><b>3</b><b>4</b></div>'],
+["Animations","@keyframes తో కదలిక ఇస్తాం.","<style>@keyframes m{to{transform:translateX(150px)}}div{width:40px;height:40px;background:purple;animation:m 1s infinite alternate}</style><div></div>"],
+["Responsive Design","media query తో screen size బట్టి style మారుతుంది.","<style>p{color:blue}@media(max-width:600px){p{color:red}}</style><p>Phone లో red</p>"]],
+javascript:[
+["Variables","Data దాచడానికి let, const వాడతాం.",'let age=20;\nconst name="Ravi";\nconsole.log(name,age);'],
+["Data Types","string, number, boolean, object మొదలైనవి.",'console.log(typeof "a",typeof 5,typeof true);'],
+["Operators","లెక్కలు, పోలికలకు + - * / % === వాడతాం.","console.log(10%3, 5===5);"],
+["Functions","మళ్ళీ మళ్ళీ వాడే code block.","function add(a,b){return a+b}\nconsole.log(add(2,3));"],
+["Conditions","షరతు బట్టి if / else నడుస్తుంది.",'let m=40;\nif(m>=35){console.log("Pass")}else{console.log("Fail")}'],
+["Loops","ఒకే పని పలుసార్లు చేయడానికి.","for(let i=1;i<=3;i++)console.log(i);"],
+["Arrays","ఒకే variable లో అనేక values. Index 0 నుంచి.",'const a=["HTML","CSS"];\na.push("JS");\nconsole.log(a[0],a.length);'],
+["Objects","key: value జతలు.",'const s={name:"Sita",marks:90};\nconsole.log(s.name,s.marks);'],
+["DOM Manipulation","JavaScript తో page content మారుస్తాం.",'document.body.innerHTML="<h2>మారింది!</h2>";\nconsole.log("done");'],
+["Events","Click లాంటి పనులకు స్పందించడం.",'const b=document.createElement("button");\nb.textContent="Click";\nb.onclick=()=>console.log("Clicked");\ndocument.body.append(b);'],
+["Mini Project: Counter","Variable, event, DOM కలిపి counter.",'let n=0;\nconst b=document.createElement("button");\nb.textContent=0;\nb.onclick=()=>b.textContent=++n;\ndocument.body.append(b);']]};
+// Other languages: intro, then structure, syntax, example, exercise, project
+const O={
+python:["Python సులభమైన language. AI, web, automation లో వాడతారు. ఇక్కడే run చేయవచ్చు.",'print("Hello")','x = 5\nif x > 3:\n    print("big")','for i in range(1, 6):\n    print(i * i)',"1 నుంచి 10 వరకు even numbers print చేయండి.",'marks = [80, 65, 90]\nprint("Average:", sum(marks) / len(marks))'],
+c:["C ఒక పునాది language. System programming లో వాడతారు.",'#include <stdio.h>\nint main(void){\n    printf("Hello");\n    return 0;\n}','int x = 5;\nif (x > 3) printf("big");','for (int i = 1; i <= 5; i++)\n    printf("%d\\n", i * i);',"రెండు numbers లో పెద్దది కనుగొనండి.",'#include <stdio.h>\nint main(void){\n    int m[] = {80,65,90}, s = 0;\n    for (int i=0;i<3;i++) s += m[i];\n    printf("Average: %.2f", s/3.0);\n}'],
+java:["Java object-oriented language. Android, enterprise apps లో వాడతారు.",'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello");\n    }\n}','int x = 5;\nif (x > 3) System.out.println("big");','for (int i = 1; i <= 5; i++)\n    System.out.println(i * i);',"String ని reverse చేయండి.",'public class Main {\n    public static void main(String[] args) {\n        int[] m = {80,65,90};\n        int s = 0;\n        for (int v : m) s += v;\n        System.out.println("Average: " + s/3.0);\n    }\n}'],
+cpp:["C++ అంటే C కి classes లాంటి features చేర్చిన language.",'#include <iostream>\nint main(){\n    std::cout << "Hello";\n}','int x = 5;\nif (x > 3) std::cout << "big";','for (int i = 1; i <= 5; i++)\n    std::cout << i * i << "\\n";',"Array లో total కనుగొనండి.",'#include <iostream>\n#include <vector>\nint main(){\n    std::vector<int> m{80,65,90};\n    int s = 0;\n    for (int v : m) s += v;\n    std::cout << "Average: " << s/3.0;\n}']};
+// Challenges: level, task, starter, expected console output
+const Q=[
+["Beginner","Hello Telugu అని print చేయండి.","// code here","Hello Telugu"],
+["Beginner","7 మరియు 8 మొత్తం print చేయండి.","const a=7,b=8;\n","15"],
+["Intermediate","1 నుంచి 10 వరకు మొత్తం print చేయండి.","let sum=0;\n","55"],
+["Intermediate",'"code" ని reverse చేసి print చేయండి.','const s="code";\n',"edoc"],
+["Advanced","[3,9,2,9,5] లో రెండవ పెద్ద వేర్వేరు number print చేయండి.","const a=[3,9,2,9,5];\n","5"],
+["Advanced","factorial(5) ని recursion తో print చేయండి.","function factorial(n){\n}\n","120"]];
+
+const card='body{font-family:sans-serif;max-width:420px;margin:auto;padding:16px}button,input{padding:10px;margin:4px;font-size:16px}';
+const P=[
+["Personal Portfolio",'<h1>Your Name</h1>\n<p>Web developer</p>\n<h2>Skills</h2>\n<ul><li>HTML</li><li>CSS</li></ul>',""],
+["Calculator",'<input id="a" type="number"><select id="o"><option>+</option><option>-</option><option>*</option><option>/</option></select><input id="b" type="number">\n<button id="go">=</button><h2 id="r"></h2>','go.onclick=()=>{const x=+a.value,y=+b.value;\nr.textContent={"+":x+y,"-":x-y,"*":x*y,"/":y?x/y:"Cannot divide by 0"}[o.value]};'],
+["Digital Clock",'<h1 id="t"></h1>','const tick=()=>t.textContent=new Date().toLocaleTimeString();\ntick();setInterval(tick,1000);'],
+["Login Page UI",'<h2>Login</h2>\n<input id="u" placeholder="Email"><input id="p" type="password" placeholder="Password">\n<button id="go">Login</button><p id="m"></p>','// UI practice only, not real authentication\ngo.onclick=()=>m.textContent=u.value.includes("@")&&p.value.length>=6?"Looks valid":"Check email and password (6+ characters)";'],
+["To-Do List",'<input id="i" placeholder="Task"><button id="go">Add</button><ul id="l"></ul>','go.onclick=()=>{if(!i.value.trim())return;\nconst li=document.createElement("li");li.textContent=i.value;\nli.onclick=()=>li.remove();l.append(li);i.value=""};'],
+["Quiz App",'<h3>HTML అంటే?</h3>\n<button data-a="1">Markup language</button>\n<button>Database</button><p id="m"></p>','document.querySelectorAll("button").forEach(b=>b.onclick=()=>m.textContent=b.dataset.a?"Correct!":"Try again");'],
+["Responsive Landing Page",'<header><h1>My Product</h1><button>Get started</button></header>\n<div class="f"><div>Fast</div><div>Simple</div><div>Free</div></div>',"",'header{text-align:center;padding:30px}.f{display:flex;flex-wrap:wrap;gap:8px}.f div{flex:1 1 120px;padding:20px;background:#ede9fe}']];
+const names={html:"HTML",css:"CSS",javascript:"JavaScript",c:"C",python:"Python",java:"Java",cpp:"C++"};
+const total=Object.values(L).flat().length+Object.keys(O).length;
+
+// Sandboxed preview: no same-origin access to this site
+function preview(f,h,c,j){
+const hook='<script>(()=>{const s=(t,m)=>parent.postMessage({cmt:t,m},"*");console.log=(...a)=>s("log",a.map(x=>typeof x=="object"?JSON.stringify(x):String(x)).join(" "));onerror=(m,u,l)=>s("err",m+" (line "+l+")")})()<\/script>';
+f.srcdoc='<!DOCTYPE html><meta charset="utf-8"><style>'+c+'</style>'+hook+'<body>'+h+'<script>\n'+j.replace(/<\/script/gi,'<\\/script')+'\n<\/script>';
+}
+let onLog=null;
+addEventListener("message",e=>{const f=$("iframe");if(!f||e.source!==f.contentWindow||!e.data.cmt)return;
+const log=$(".log");if(!log)return;const d=document.createElement("div");d.textContent=e.data.m;if(e.data.cmt=="err")d.className="err";log.append(d);if(onLog)onLog()});
+
+let dl=null;const ready=window.claude?.use?claude.use("downloads").then(d=>dl=d,()=>{}):Promise.resolve();
+async function download(name,data){await ready;
+try{if(dl)await dl.save({filename:name,data});else if(!window.claude){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click()}else alertBox("Download is not available in this view. Use Copy.")}catch(e){alertBox("Download did not finish.")}}
+function alertBox(t){const log=$(".log");if(log)log.textContent=t}
+function copy(t,b){Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>b.textContent="Copied",()=>b.textContent="Copy blocked")}
+
+function btn(t,fn,cls){const b=document.createElement("button");b.textContent=t;b.className=cls||"";b.onclick=()=>fn(b);return b}
+function el(html,parent){const d=document.createElement("div");d.innerHTML=html;(parent||$("#app")).append(d);return d}
+function open(h,c,j){code={h,c,j};location.hash="editor"}
+
+const views={
+home(){el(`<section class="hero"><span class="eyebrow">LEARN • BUILD • LEVEL UP</span><h1>Welcome to <span style="background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent">Code Master Telugu</span></h1><p>తెలుగులో coding నేర్చుకోండి, practice చేయండి, మీ సొంత projects build చేయండి.</p><div class="row"><a class="btn pri" href="#learn-html">Start Learning&nbsp; →</a><a class="btn" href="#editor">Open Code Editor</a></div><span class="pill">Beginner friendly · Learn at your pace</span></section><div class="stats"><div><b>7</b><span>Programming tracks</span></div><div><b>50+</b><span>Lessons & practice</span></div><div><b>∞</b><span>Ideas to build</span></div></div><div class="section-intro"><h2>Choose your learning path</h2><p>ఒక language ఎంచుకుని step by step ముందుకు వెళ్లండి.</p></div><div class="grid"><section class="card"><h3>🌐 HTML & CSS</h3><p>Web pages structure, styling మరియు responsive layouts నేర్చుకోండి.</p><div class="row"><a class="btn pri" href="#learn-html">Explore lessons</a></div></section><section class="card"><h3>⚡ JavaScript</h3><p>Web pages కి interaction, logic మరియు dynamic features జోడించండి.</p><div class="row"><a class="btn" href="#learn-javascript">Explore lessons</a></div></section><section class="card"><h3>🐍 Python</h3><p>Beginner-friendly programming basics తో మొదలుపెట్టండి.</p><div class="row"><a class="btn" href="#learn-python">Explore lessons</a></div></section><section class="card"><h3>🧪 Practice & Projects</h3><p>చిన్న challenges solve చేసి మీ మొదటి projects తయారు చేయండి.</p><div class="row"><a class="btn" href="#practice">Practice now</a><a class="btn" href="#projects">View projects</a></div></section></div><div class="section-intro"><h2>Your first line of code</h2><p>Try it, change it, and make it yours.</p></div><pre>const you = "Coder";\nconsole.log("Learn. Code. Create.", you);</pre>`)},
+editor(){
+const d=el('<h2>Code playground</h2><div class="row" id="tabs"></div><div id="eds"></div><div class="row" id="acts"></div><h3>Live preview</h3><iframe title="Live preview" sandbox="allow-scripts allow-forms"></iframe><h3>Console and errors</h3><div class="log" aria-live="polite"></div>');
+const f=d.querySelector("iframe"),eds={};let cur="h",t;
+const run=()=>{$(".log").textContent="";preview(f,code.h,code.c,code.j)};
+[["h","HTML","htmlmixed","index.html"],["c","CSS","css","style.css"],["j","JavaScript","javascript","script.js"]].forEach(([k,n,mode])=>{
+const w=el("",$("#eds"));w.hidden=k!="h";const a=document.createElement("textarea");a.value=code[k];a.setAttribute("aria-label",n);w.append(a);
+const changed=v=>{code[k]=v;clearTimeout(t);t=setTimeout(run,700)};
+if(window.CodeMirror){const cm=CodeMirror.fromTextArea(a,{mode:mode=="htmlmixed"?"xml":mode,lineNumbers:true});cm.on("change",()=>changed(cm.getValue()));eds[k]={w,cm}}
+else{a.oninput=()=>changed(a.value);eds[k]={w}}
+$("#tabs").append(btn(n,b=>{cur=k;for(const x in eds)eds[x].w.hidden=x!=k;eds[k].cm?.refresh();[...$("#tabs").children].forEach(y=>y.className=y==b?"pri":"")},k=="h"?"pri":""))});
+$("#acts").append(btn("Run code",()=>{S.runs++;save();run()},"pri"),btn("Reset code",()=>{code={...START};render()}),btn("Copy code",b=>copy(code[cur],b)),btn("Download code",()=>download("my-project.html",`<!DOCTYPE html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width">\n<style>\n${code.c}\n</style>\n${code.h}\n<script>\n${code.j}\n<\/script>`)));
+setTimeout(()=>Object.values(eds).forEach(e=>e.cm?.refresh()),0);run()},
+learn(lang){
+el(`<div class="row">${Object.keys(names).map(k=>`<a class="btn ${k==lang?'pri':''}" href="#learn-${k}">${names[k]}</a>`).join("")}</div><h2>${names[lang]}</h2>`);
+if(L[lang]){const g=el("");g.className="grid";L[lang].forEach(([t,x,ex],i)=>{
+const id=lang+i,c=el(`<h3>${i+1}. ${t}</h3><p>${x}</p><pre>${esc(ex)}</pre><div class="row"></div>`,g);c.className="card";
+const r=c.querySelector(".row");
+r.append(btn("Try it and see output",()=>lang=="javascript"?open("","",ex):open(ex,"",""),"pri"),
+btn(S.done[id]?"✓ Completed":"Mark complete",b=>{S.done[id]=!S.done[id];save();b.textContent=S.done[id]?"✓ Completed":"Mark complete"}),
+btn(S.fav[id]?"★ Saved":"☆ Save",b=>{S.fav[id]?delete S.fav[id]:S.fav[id]=names[lang]+": "+t;save();b.textContent=S.fav[id]?"★ Saved":"☆ Save"}))});return}
+const [intro,...ex]=O[lang];el(`<p>${intro}</p>`);
+["Basic structure","Syntax","Example","Practice exercise","Beginner project"].forEach((h,i)=>{
+if(i==3){el(`<h3>${h}</h3><p>${ex[i]}</p>`);if(lang=="python")pyBox("# మీ code ఇక్కడ రాయండి\n");return}
+const c=el(`<h3>${h}</h3><pre>${esc(ex[i])}</pre>`);
+if(lang=="python")pyBox(ex[i],c);else c.append(btn("Copy code",b=>copy(ex[i],b)))});
+if(lang!="python")el(`<p>${names[lang]} code ఈ website లో run కాదు, compiler అవసరం. Code copy చేసి మీ computer లో run చేయండి.</p>`);
+$("#app").append(btn(S.done[lang]?"✓ Completed":"Mark complete",b=>{S.done[lang]=!S.done[lang];save();b.textContent=S.done[lang]?"✓ Completed":"Mark complete"}))},
+practice(){el("<h2>Practice zone</h2><p>console.log() తో సరైన output ఇవ్వండి.</p>");
+const s=el('<select aria-label="Challenge"></select><div></div>'),sel=s.querySelector("select"),box=s.lastElementChild;
+sel.innerHTML=Q.map((q,i)=>`<option value="${i}">${S.solved[i]?"✓ ":""}${q[0]}: ${i+1}</option>`).join("");
+(sel.onchange=()=>{const i=sel.value,q=Q[i];box.innerHTML=`<p>${q[1]}</p><p>Expected output: <b>${q[3]}</b></p><textarea aria-label="Your code">${esc(q[2])}</textarea><div class="row"></div><iframe title="Sandbox" sandbox="allow-scripts" hidden></iframe><div class="log" aria-live="polite"></div>`;
+box.querySelector(".row").append(btn("Run and check",()=>{S.runs++;save();const log=box.querySelector(".log");log.textContent="";
+onLog=()=>{if([...log.children].map(x=>x.textContent).join("\n").trim()==q[3]){S.solved[i]=1;save();onLog=null;const ok=document.createElement("b");ok.textContent="✓ Correct!";log.append(ok)}};
+preview(box.querySelector("iframe"),"","",box.querySelector("textarea").value)},"pri"))})()},
+projects(){el("<h2>Beginner projects</h2>");const g=el("");g.className="grid";
+P.forEach(([n,h,j,c])=>{const d=el(`<h3>${n}</h3>`,g);d.className="card";d.append(btn("Open in editor",()=>open(h,(c||""),j),"pri"))})},
+dashboard(){const n=Object.values(S.done).filter(Boolean).length,f=Object.values(S.fav);
+el(`<h2>Your progress</h2><p>Lessons completed: ${n} / ${total}</p><progress max="${total}" value="${n}"></progress><p>Code runs: ${S.runs|0}</p><p>Challenges solved: ${Object.keys(S.solved).length} / ${Q.length}</p><h3>Saved lessons</h3>${f.length?f.map(x=>`<p>★ ${esc(x)}</p>`).join(""):"<p>Lesson లో ☆ Save నొక్కండి.</p>"}<p>Progress ఈ browser లో మాత్రమే save అవుతుంది.</p>`);
+$("#app").append(btn("Reset progress",b=>{if(b.textContent!="Tap again to reset"){b.textContent="Tap again to reset";return}S={done:{},fav:{},solved:{},runs:0};save();render()}))}};
+
+function pyBox(src,parent){
+const d=el(`<textarea aria-label="Python code" style="height:130px">${esc(src)}</textarea><div></div><pre></pre>`,parent),a=d.querySelector("textarea"),out=d.querySelector("pre");
+d.querySelector("div").append(btn("Run Python",()=>{out.textContent="";out.className="";
+if(!window.Sk){out.textContent="Python engine could not load. Check your internet.";return}
+S.runs++;save();
+Sk.configure({output:t=>out.textContent+=t,read:x=>{const f=Sk.builtinFiles?.files[x];if(f===undefined)throw"File not found: "+x;return f},execLimit:4000,__future__:Sk.python3});
+Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,a.value,true)).catch(e=>{out.className="err";out.textContent+=e.toString()})},"pri"),btn("Copy code",b=>copy(a.value,b)))}
+
+function render(){
+let h=location.hash.slice(1)||"home";const [v,l]=h.split("-");const view=views[v]&&(v!="learn"||names[l])?v:"home";
+onLog=null;$("#app").innerHTML="";
+$("#nav").innerHTML=[["home","Home"],["editor","Editor"],["learn-html","Learn"],["practice","Practice"],["projects","Projects"],["dashboard","Dashboard"]].map(([k,n])=>`<a href="#${k}" class="${k.split("-")[0]==view?'on':''}">${n}</a>`).join("");
+views[view](l);scrollTo(0,0)}
+addEventListener("hashchange",render);render();
+</script>
+</body>
+</html>
